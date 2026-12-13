@@ -78,7 +78,7 @@ serde_json = "1.0"
 # Avoid some heap allocations when we likely won't need them
 smallvec = "1.14"
 # Used for parsing and checking SPDX license expressions
-spdx = { version = "0.13", features = [
+spdx = { git = "https://github.com/huntharo/spdx.git", rev = "5fa04540eb0284a3b7502f1998d1b3746d40f847", features = [
     "detection-parallel",
     "detection-inline-cache",
 ] }
