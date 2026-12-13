@@ -235,8 +235,7 @@ impl LicensePack {
                 PackFileData::Good(data) => {
                     write!(synth_toml, "hash = 0x{:08x}, ", data.hash).unwrap();
 
-                    let text = spdx::detection::TextData::new(&data.content);
-                    let lic_match = scanner.scan(&text);
+                    let lic_match = scanner.scan_str(&data.content);
                     if let Some(mut identified) = lic_match.license {
                         // See https://github.com/EmbarkStudios/cargo-deny/issues/625
                         // but the Pixar license is just a _slightly_ modified Apache-2.0 license, and since
